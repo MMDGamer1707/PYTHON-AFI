@@ -15,12 +15,8 @@ def getInfo(matricules, filieres):
     while filiere not in filieres:
         print(filieres)
         filiere = input("La filiere n'existe pas, choisir entre : ")
-    return {"maticule":matricule, "nom":nom, "prenom": prenom, "age":age, "filiere":filiere}
+    return {"matricule":matricule, "nom":nom, "prenom": prenom, "age":age, "filiere":filiere}
 
-#test getInfo
-e1 = getInfo(["10", "11", "Hello"], ("gelo", "srt"))
-
-print(e1)
 
 
 
