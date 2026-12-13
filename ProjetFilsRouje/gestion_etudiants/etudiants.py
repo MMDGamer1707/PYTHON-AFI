@@ -15,8 +15,12 @@ def getInfo(matricules, filieres):
     while filiere not in filieres:
         print(filieres)
         filiere = input("La filiere n'existe pas, choisir entre : ")
-    return {"matricule":matricule, "nom":nom, "prenom": prenom, "age":age, "filiere":filiere}
+    return {"matricule":matricule, "nom":nom, "prenom": prenom, "age":age, "filiere":filiere, "notes":{"Python":"", "Math":"","Anglais":""}}
 
+def afficher(liste):
+    print("Nombre d'etudiants: ",len(liste))
+    for e in liste:
+        print("Index: ",liste.index(e),", Etudiant: ",e)
 
 
 

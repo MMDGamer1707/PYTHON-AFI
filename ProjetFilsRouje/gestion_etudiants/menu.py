@@ -1,4 +1,5 @@
 def menu():
+    print("")
     print("==============================")
     print("   GESTION ETUDIANTS")
     print("1: Ajouter un etudiants")

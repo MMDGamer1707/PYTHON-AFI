@@ -1,20 +1,31 @@
-#CONSTANTES
 MATRICULES = []
-FILIERES = ("GELO", "SRT")
+FILIERES = ("GELO", "SRT", "DevWeb") #partie4
+ETUDIANTS = [] #partie5, affichage dans etudiants.py
 
 #partie1
-from etudiants import getInfo
+from etudiants import getInfo, afficher
 from menu import menu
 
+print("Filieres: ", len(FILIERES))
+print(FILIERES)
+
+
+
 choix = menu()
-print("Votre choix est: ",choix)
+while choix != 7:
 
-#switch/match = beaucoup de if else if
+    print("Votre choix est: ",choix)
 
-match choix:
-    case 1:
-        etudiant = getInfo(MATRICULES, FILIERES)
-        MATRICULES.append(etudiant["matricule"])
+    #switch/match = beaucoup de if else if
 
-for i in MATRICULES:
-    print(i)
+    match choix:
+        case 1:
+            etudiant = getInfo(MATRICULES, FILIERES)
+            MATRICULES.append(etudiant["matricule"])
+            ETUDIANTS.append(etudiant)
+        case 2:
+            afficher(ETUDIANTS)
+
+    
+    choix = menu()
+
