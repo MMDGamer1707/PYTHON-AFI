@@ -33,6 +33,7 @@ def rechercher(etudiants):
             print("\n###Etudiant trouvee###")
             print(e)
             print("######################")
+            return e
         else:
             print("\n###Cet etudiant n'existe pas###")
 

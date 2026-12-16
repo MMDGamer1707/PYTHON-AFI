@@ -22,6 +22,8 @@ Projet Fils Roujes
   Le module "etudiant.py" contiens les fonction portant sue les etudiants
     getInfo(): Optient les infos d'un etudiant et retourne un dictionaire etudiant (PARTIE 3)
     afficher(): Affiche la liste (defini dans main.py) et le nombre d'etudiant (PARTIE 5-c)
+    rechercher(): recherche un etudiant
+    enregister_note(): enregistre la note
 
   Le module "note.py"
     Va contenir les fonctions portant sur le calcul des notes

@@ -8,7 +8,7 @@ ETUDIANTS = [
 
 #partie1
 from etudiants import getInfo, afficher, rechercher, enregistrer_note
-from menu import menu, saisir_notes
+from menu import menu, saisir_notes, generer_bultin
 from notes import moyenne
 
 
@@ -38,6 +38,9 @@ while choix != 7:
             note = saisir_notes()
             enregistrer_note(ETUDIANTS, note)
             print("La moyenne est de: ",moyenne(note))
+        case 5:
+            etud = rechercher(ETUDIANTS)
+            generer_bultin(etud, moyenne(etud["notes"]))
 
 
     

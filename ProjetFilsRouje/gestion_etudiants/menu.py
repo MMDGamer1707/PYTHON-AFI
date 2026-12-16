@@ -29,6 +29,28 @@ def saisir_notes():
 
     return note
 
+def generer_bultin(etudiant, moyenne):
+    print("=========================")
+    print("        BULTIN DE NOTES")
+    print("=========================")
+    
+    print("\n\nMatricule: ", etudiant["matricule"],"\nNom: ", etudiant["nom"],"\nprenom: ", etudiant["nom"])
+
+    print("Matiere               Notes")
+    print("---------------------------")
+    print("Python                   ", etudiant["notes"]["Python"])
+    print("Mathematique             ", etudiant["notes"]["Math"])
+    print("Anglais                  ", etudiant["notes"]["Anglais"])
+    print("--------------------------")
+    print("Moyenne generale      ", moyenne) #Il faut arrondir la moyenne
+    
+    decision = ""
+
+    if moyenne > 10:
+        decision = "ADMIS"
+    else:
+        decision = "RETENU"
+        
 
 
 
