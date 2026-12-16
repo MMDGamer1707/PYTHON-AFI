@@ -1,10 +1,16 @@
-MATRICULES = []
+MATRICULES = ["test1", "test2"]
 FILIERES = ("GELO", "SRT", "DevWeb") #partie4
-ETUDIANTS = [] #partie5, affichage dans etudiants.py
+ETUDIANTS = [
+        {"matricule": "test1", "nom": "etudiant_test", "prenom": "vide", "filiere": "GELO", "notes": {"Python":10, "Math": 12, "Anglais": 16 }},
+
+        {"matricule": "test2", "nom": "D", "prenom": "M", "filiere": "SRT", "notes": {"Python":14, "Math": 15, "Anglais": 10 }},
+        ] #partie5, affichage dans etudiants.py
 
 #partie1
-from etudiants import getInfo, afficher
-from menu import menu
+from etudiants import getInfo, afficher, rechercher, enregistrer_note
+from menu import menu, saisir_notes
+from notes import moyenne
+
 
 print("Filieres: ", len(FILIERES))
 print(FILIERES)
@@ -20,11 +26,19 @@ while choix != 7:
 
     match choix:
         case 1:
+            #ces trois intruction represent ajouter_etudiant
             etudiant = getInfo(MATRICULES, FILIERES)
             MATRICULES.append(etudiant["matricule"])
             ETUDIANTS.append(etudiant)
         case 2:
             afficher(ETUDIANTS)
+        case 3:
+            rechercher(ETUDIANTS)
+        case 4:
+            note = saisir_notes()
+            enregistrer_note(ETUDIANTS, note)
+            print("La moyenne est de: ",moyenne(note))
+
 
     
     choix = menu()

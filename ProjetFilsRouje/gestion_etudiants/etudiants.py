@@ -17,10 +17,35 @@ def getInfo(matricules, filieres):
         filiere = input("La filiere n'existe pas, choisir entre : ")
     return {"matricule":matricule, "nom":nom, "prenom": prenom, "age":age, "filiere":filiere, "notes":{"Python":"", "Math":"","Anglais":""}}
 
+
+
 def afficher(liste):
     print("Nombre d'etudiants: ",len(liste))
     for e in liste:
         print("Index: ",liste.index(e),", Etudiant: ",e)
+
+
+def rechercher(etudiants):
+    e = {}
+    matricule = input("Entre la matricule de l'etudiant: ")
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            print("\n###Etudiant trouvee###")
+            print(e)
+            print("######################")
+        else:
+            print("\n###Cet etudiant n'existe pas###")
+
+
+def enregistrer_note(etudiants, note):
+    matricule = input("Entre la matricule de l'etudiant: ")
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            e["notes"] = note
+            print("###Etudiant trouvee et notes enregistree avec succe###")
+        else:
+            print("\n###Cet etudiant n'existe pas###")
+
 
 
 
