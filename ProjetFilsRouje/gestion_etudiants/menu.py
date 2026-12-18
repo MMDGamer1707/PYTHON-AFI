@@ -1,4 +1,4 @@
-def menu():
+def afficher_menu():
     print("")
     print("==============================")
     print("   GESTION ETUDIANTS")
@@ -30,9 +30,9 @@ def saisir_notes():
     return note
 
 def generer_bultin(etudiant, moyenne):
-    print("=========================")
+    print("=====================================")
     print("        BULTIN DE NOTES")
-    print("=========================")
+    print("=====================================")
     
     print("\n\nMatricule: ", etudiant["matricule"],"\nNom: ", etudiant["nom"],"\nprenom: ", etudiant["nom"])
 
@@ -51,7 +51,6 @@ def generer_bultin(etudiant, moyenne):
     else:
         decision = "RETENU"
         
-
 
 
 

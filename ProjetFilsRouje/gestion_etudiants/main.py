@@ -7,9 +7,10 @@ ETUDIANTS = [
         ] #partie5, affichage dans etudiants.py
 
 #partie1
-from etudiants import getInfo, afficher, rechercher, enregistrer_note
-from menu import menu, saisir_notes, generer_bultin
-from notes import moyenne
+from etudiants import ajouter_etudiant, afficher_etudiants, rechercher_etudiant, enregistrer_note
+from menu import afficher_menu, saisir_notes, generer_bultin
+from notes import calculer_moyenne
+from statistiques import statistiques_classe 
 
 
 print("Filieres: ", len(FILIERES))
@@ -17,7 +18,7 @@ print(FILIERES)
 
 
 
-choix = menu()
+choix = afficher_menu()
 while choix != 7:
 
     print("Votre choix est: ",choix)
@@ -27,22 +28,24 @@ while choix != 7:
     match choix:
         case 1:
             #ces trois intruction represent ajouter_etudiant
-            etudiant = getInfo(MATRICULES, FILIERES)
+            etudiant = ajouter_etudiant(MATRICULES, FILIERES)
             MATRICULES.append(etudiant["matricule"])
             ETUDIANTS.append(etudiant)
         case 2:
-            afficher(ETUDIANTS)
+            afficher_etudiants(ETUDIANTS)
         case 3:
-            rechercher(ETUDIANTS)
+            rechercher_etudiant(ETUDIANTS)
         case 4:
             note = saisir_notes()
-            enregistrer_note(ETUDIANTS, note)
-            print("La moyenne est de: ",moyenne(note))
+            enregistrer_note(ETUDIANTS, note, calculer_moyenne) 
         case 5:
-            etud = rechercher(ETUDIANTS)
-            generer_bultin(etud, moyenne(etud["notes"]))
+            etud = rechercher_etudiant(ETUDIANTS)
+            generer_bultin(etud, calculer_moyenne(etud["notes"]))
+        case 6:
+            statistiques_classe(ETUDIANTS, calculer_moyenne)
+
 
 
     
-    choix = menu()
+    choix = afficher_menu()
 

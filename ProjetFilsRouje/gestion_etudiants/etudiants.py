@@ -1,4 +1,4 @@
-def getInfo(matricules, filieres):
+def ajouter_etudiant(matricules, filieres):
     print("Creation d'etudiant")
     matricule = input("Entrer la matricule: ")
     while matricule in matricules:
@@ -19,13 +19,13 @@ def getInfo(matricules, filieres):
 
 
 
-def afficher(liste):
+def afficher_etudiants(liste):
     print("Nombre d'etudiants: ",len(liste))
     for e in liste:
         print("Index: ",liste.index(e),", Etudiant: ",e)
 
 
-def rechercher(etudiants):
+def rechercher_etudiant(etudiants):
     e = {}
     matricule = input("Entre la matricule de l'etudiant: ")
     for e in etudiants:
@@ -38,14 +38,16 @@ def rechercher(etudiants):
             print("\n###Cet etudiant n'existe pas###")
 
 
-def enregistrer_note(etudiants, note):
+def enregistrer_note(etudiants, note, calculer_moyenne):
     matricule = input("Entre la matricule de l'etudiant: ")
     for e in etudiants:
         if e["matricule"] == matricule:
             e["notes"] = note
             print("###Etudiant trouvee et notes enregistree avec succe###")
-        else:
-            print("\n###Cet etudiant n'existe pas###")
+            print("La moyenne est de: ",calculer_moyenne(note))
+            return "succes"
+
+    print("Cette matricule n'a pas etait trouver")
 
 
 

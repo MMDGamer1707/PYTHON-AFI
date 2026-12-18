@@ -1,32 +1,27 @@
 Projet Fils Roujes
 
--Comment executer l''aplis
+-Comment executer l'applis
   python main.py #sur terminal
 #Le main.py et le seul fichier a excuter et il fait appels au autres fichier comme module.
+  PARTIE_1, PARTIE_4, PARTIE_5
+
+MODULES ET FONCTIONS #PARTIE_9 PARTIE_10
+
+  menu.py
+    afficher_menu() #PARTIE_2
+    saisir_notes()
+    generer_bultin() #PARTIE_7
+
+  etudiants.py
+    ajouter_etudiant() #PARTIE_3
+    afficher_etudiants()
+    rechercher_etudiant()
+    enregistrer_note() #PARTIE_6
+
+  notes.py
+    calculer_moyenne() #PARTIE_6
+  
+  statistiques.py()
+    statistiques_classe() #PARTIE_8
 
 
--Fonctionemment
-
-  Les elements primaire son declarer dans "main.py"
-    Liste des matricules: MATRICULES = []
-    Liste des filireres : FILIERES = ("GELO", "SRT", "DevWeb") #PARTIE 4
-    Liste des etudiant : ETUDIANTS = []
-    
-    Ces elements sont passer au forconts commes argument pour etre traiter
-
-
-  Le module "menu.py"
-    Contien les fonction qui affiches ce que l'utulisateur voi
-
-
-  Le module "etudiant.py" contiens les fonction portant sue les etudiants
-    getInfo(): Optient les infos d'un etudiant et retourne un dictionaire etudiant (PARTIE 3)
-    afficher(): Affiche la liste (defini dans main.py) et le nombre d'etudiant (PARTIE 5-c)
-    rechercher(): recherche un etudiant
-    enregister_note(): enregistre la note
-
-  Le module "note.py"
-    Va contenir les fonctions portant sur le calcul des notes
-
-  Le module statistiques.py
-    Va contenir les fonction permetant de voir des statistiques
